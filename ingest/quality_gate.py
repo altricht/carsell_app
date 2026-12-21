@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import Callable
 
 from contracts.errors import JUDGEMENT_DISABLED, BackendError, PERMISSION_DENIED, QUALITY_BLOCKED, VALIDATION_ERROR
-from contracts.normalize import check_measure_consistency
+from contracts.normalize import check_measure_consistency, parse_moment
 from governance.authz_audit import AuthzAudit, require_params
 from governance.observability import Observability
 from store.domains import FACT_GRAIN, FACT_REQUIRED, DomainStore
@@ -146,6 +146,50 @@ class QualityGate:
         self.monitor.alert("ingest-task", f"质量门禁拒绝取数：{report['batch_id']}")
         raise BackendError(QUALITY_BLOCKED, f"质量门禁未通过且无有效豁免：{report['batch_id']}；脏数据不入模")
 
+    # ---------- 预测/训练取数前的门禁复核（HB-7、AC-BD-04） ----------
+    def assert_data_version(self, data_version: str | None) -> dict:
+        """数据版本必须关联「已通过门禁」或「有效豁免放行」的批次，否则拒绝取数。
+
+        门禁结论以 B4 的 `batches`/`quality_gates`/`facts` 记录为准，不信任调用方
+        声明；豁免批次还要复核豁免登记未撤销、未过期且留痕（唯一合法旁路）。
+        """
+        if not data_version:
+            raise BackendError(QUALITY_BLOCKED, "数据版本未就绪，拒绝预测/训练取数")
+        batch_ids = {
+            row.get("batch_id")
+            for row in self.store.read("facts")
+            if row.get("data_version") == data_version and row.get("batch_id")
+        }
+        gates = self.store.read("quality_gates")
+        exemptions = self.store.list("exemptions")
+        for batch_id in sorted(str(bid) for bid in batch_ids):
+            batch = self.store.get("batches", batch_id)
+            if batch is None or batch.get("state") in (None, "不通过", "接入中", "质量校验"):
+                continue
+            passing = [
+                gate for gate in gates
+                if gate.get("batch_id") == batch_id
+                and gate.get("data_version") == data_version
+                and gate.get("gate") in ("通过", "有效豁免放行")
+            ]
+            if not passing:
+                continue
+            if batch.get("state") == "已登记豁免":
+                valid = any(
+                    row.get("batch_id") == batch_id
+                    and self.active_exemption(row.get("exemption_id"), batch_id) is not None
+                    for row in exemptions
+                )
+                if not valid:
+                    continue
+            self.store.append("quality_gate_checks", {
+                "data_version": data_version, "batch_id": batch_id,
+                "gate": passing[-1]["gate"], "time": self.clock(),
+                "note": "预测/训练取数前门禁复核（机制留痕，非数值判定）",
+            })
+            return {"data_version": data_version, "batch_id": batch_id, "gate": passing[-1]["gate"]}
+        raise BackendError(QUALITY_BLOCKED, f"数据版本 {data_version} 未通过质量门禁且无有效豁免，拒绝预测/训练取数")
+
     # ---------- 质量报告查询（results.quality-report） ----------
     def report(self, params: dict | None = None, actor=None) -> list[dict]:
         wanted = (params or {}).get("batch_id")
@@ -191,7 +235,8 @@ class QualityGate:
         record = self.store.get("exemptions", exemption_id)
         if record is None or record.get("revoked") or record.get("batch_id") != batch_id:
             return None
-        if str(record.get("expires_at")) <= self.clock():
+        expiry, now = parse_moment(record.get("expires_at")), parse_moment(self.clock())
+        if expiry is None or now is None or expiry <= now:
             return None
         if not record.get("operator") or not record.get("time") or not record.get("fields"):
             return None

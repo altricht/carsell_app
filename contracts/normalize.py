@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 
 from .errors import (
     JUDGEMENT_DISABLED,
@@ -292,6 +293,29 @@ def require_four_elements(raw: object) -> ResultView:
 
 def normalize_task_state(raw: object) -> str:
     return raw if raw in TASK_STATES else UNKNOWN_STATE
+
+
+def parse_moment(value: object) -> datetime | None:
+    """统一把生效区间/豁免期限解析为 timezone-aware 时间；无法解析返回 None（不猜测、不用字典序）。
+
+    BR-09：主数据生效区间与豁免过期判定都经此处，避免 `2026-01-01` 与
+    `2026-01-01T00:00:00+00:00` 得到相反结论、非补零格式被误判。
+    """
+    if isinstance(value, datetime):
+        moment = value
+    else:
+        text = str(value or "").strip()
+        if not text:
+            return None
+        if text.endswith("Z"):
+            text = text[:-1] + "+00:00"
+        try:
+            moment = datetime.fromisoformat(text)
+        except ValueError:
+            return None
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return moment.astimezone(timezone.utc)
 
 
 def format_value(value: object, measure_label: str = MEASURE_UNCONFIGURED) -> str:

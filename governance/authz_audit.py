@@ -14,6 +14,18 @@ from contracts.dispatch import SENSITIVE_ACTIONS, WRITE_ACTIONS
 from contracts.errors import BackendError, PERMISSION_DENIED, VALIDATION_ERROR, normalize_error
 from store.domains import DomainStore
 
+# 带对象标识、必须在服务端按对象记录复核区域/品牌范围的语义动作与能力级入口。
+# 未列入的全局登记/配置类动作不涉及业务数据行，仍按显式声明范围鉴权（BO-5/DO-5 待确认粒度）。
+OBJECT_SCOPE_ACTIONS = frozenset(
+    {
+        "task.refresh", "results.query", "results.level", "results.deviation",
+        "results.version-diff", "export.request", "scenario.save", "scenario.delete",
+        "alert.confirm", "alert.release", "version.freeze", "version.compare",
+        "version.rollback", "version.replay",
+        "actuals-backfill", "downstream-integration", "data-ingest",
+    }
+)
+
 
 @dataclass(frozen=True)
 class Actor:
@@ -71,6 +83,101 @@ class AuthzAudit:
             raise BackendError(PERMISSION_DENIED, reason)
         if action in WRITE_ACTIONS:
             self.audit(actor, "authz-check", action, "通过", {"scope": scope or {}})
+
+    # ---------- 读侧/能力级入口的对象行级范围（BHB-4、5.7、AC-BG-01） ----------
+    @staticmethod
+    def _scope_of(record: object) -> dict | None:
+        if not isinstance(record, dict):
+            return None
+        scope = {key: record[key] for key in ("region", "brand") if record.get(key) not in (None, "")}
+        return scope or None
+
+    def resolve_object_scopes(self, params: dict | None) -> list[dict]:
+        """从 tasks/results/scenarios/alerts/deviations/数据源配置解析范围；解析不到返回空表。"""
+        obj = dict(params or {})
+        found: list[dict] = []
+
+        def add(scope: dict | None) -> None:
+            if scope is not None and scope not in found:
+                found.append(scope)
+
+        def task_scope(task_id: object) -> None:
+            if task_id:
+                add(self._scope_of(self.store.get("tasks", str(task_id))))
+
+        def result_scope(version_key: object) -> None:
+            if not version_key:
+                return
+            rows = [row for row in self.store.read("results") if row.get("version_key") == version_key]
+            if rows:
+                add(self._scope_of(rows[-1]))
+
+        source_id = obj.get("source_id")
+        if source_id or obj.get("records") or obj.get("lines"):
+            source = self.store.get("ingest_sources", str(source_id)) if source_id else None
+            rows = list(obj.get("records") or []) + list((source or {}).get("records") or [])
+            lines = obj.get("lines") if obj.get("lines") is not None else (source or {}).get("lines")
+            if lines:
+                import json
+
+                for line in lines:
+                    try:
+                        parsed = json.loads(str(line))
+                    except (ValueError, TypeError):
+                        continue
+                    if isinstance(parsed, dict):
+                        rows.append(parsed)
+            for row in rows:
+                add(self._scope_of(row))
+        task_scope(obj.get("task_id"))
+        for field in ("version", "version_key", "base_version", "left", "right", "new_version_key"):
+            result_scope(obj.get(field))
+        for row in self.store.read("deviations"):
+            if obj.get("batch_id") and row.get("batch_id") == obj["batch_id"]:
+                task_scope(row.get("task_id"))
+        scenario = self.store.get("scenarios", str(obj["scenario_id"])) if obj.get("scenario_id") else None
+        if scenario:
+            add(self._scope_of(scenario.get("base_snapshot")))
+            result_scope(scenario.get("base_version"))
+        alert = self.store.get("alerts", str(obj["alert_id"])) if obj.get("alert_id") else None
+        if alert:
+            task_scope(alert.get("task_id"))
+        subscription = self.store.get("subscriptions", str(obj["subscription_id"])) if obj.get("subscription_id") else None
+        if subscription:
+            task_scope((subscription.get("query_params") or {}).get("task_id"))
+        return found
+
+    def _deny(self, actor: Actor | None, action: str, reason: str, scope: dict) -> None:
+        self.audit(actor, "permission-denied", action, "拒绝", {"reason": reason, "scope": dict(scope), "object_scope": dict(scope)})
+        raise BackendError(PERMISSION_DENIED, reason)
+
+    def check_object_scope(self, actor: Actor | None, action: str, params: dict | None = None,
+                           declared: dict | None = None, strict: bool = True) -> list[dict] | None:
+        """按对象记录复核行级范围；strict=True 时范围不可解析即 fail-closed 拒绝。"""
+        if action not in OBJECT_SCOPE_ACTIONS:
+            return None
+        scopes = self.resolve_object_scopes(params)
+        if not scopes:
+            if strict:
+                self._deny(actor, action, f"对象行级范围无法解析，fail-closed 拒绝：{action}", {})
+            return None
+        for scope in scopes:
+            for key, value in (declared or {}).items():
+                if key in scope and scope[key] != value:
+                    self._deny(actor, action, f"声明范围与对象范围冲突，拒绝取数：{key}", scope)
+            allowed, reason = self.policy.is_allowed(actor, action, scope)
+            if not allowed:
+                self._deny(actor, action, reason, scope)
+        return scopes
+
+    def authorize_row(self, actor: Actor | None, action: str, scope: dict | None) -> None:
+        """能力级入向的单行事实校验：区域不可解析即 fail-closed，不写入跨区域/跨品牌数据。"""
+        resolved = self._scope_of(scope) or {}
+        if "region" not in resolved:
+            self._deny(actor, action, "事实行级范围无法解析，fail-closed 拒绝", resolved)
+        allowed, reason = self.policy.is_allowed(actor, action, resolved)
+        if not allowed:
+            self._deny(actor, action, reason, resolved)
 
     def audit(self, actor: Actor | None, event: str, object_ref: str, result: str, extra: dict | None = None) -> dict:
         """审计事件：操作人、时间、对象、结果（与数据变更同事务由调用方 atomic 保证）。"""

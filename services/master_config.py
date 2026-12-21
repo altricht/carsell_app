@@ -17,6 +17,7 @@ from contracts.normalize import (
     UNFILLED_STATE,
     check_measure_consistency,
     normalize_config,
+    parse_moment,
     validate_measure,
 )
 from governance.authz_audit import AuthzAudit, require_params
@@ -108,10 +109,14 @@ class MasterConfigService:
         return [row for row in self.store.read("master_data") if row.get("variant_id") == variant_id]
 
     def effective_version(self, variant_id: str, at_time: str | None = None) -> dict | None:
-        moment = at_time or self.clock()
+        moment = parse_moment(at_time if at_time is not None else self.clock())
+        if moment is None:
+            raise BackendError(VALIDATION_ERROR, "生效区间查询时间格式无法解析，不猜测时间语义")
         for row in reversed(self.history(variant_id)):
-            start, end = str(row.get("effective_from")), row.get("effective_to")
-            if start <= moment and (end is None or moment <= str(end)):
+            start, end = parse_moment(row.get("effective_from")), parse_moment(row.get("effective_to"))
+            if start is None:
+                continue  # 未登记有效生效起点的历史版本不参与生效判定
+            if start <= moment and (end is None or moment <= end):
                 return row
         return None
 
@@ -152,25 +157,30 @@ class MasterConfigService:
         key, target = obj["key"], obj["target_state"]
         if target not in CONFIG_STATES:
             raise BackendError(VALIDATION_ERROR, f"未知配置状态：{target}")
-        record = self.store.get("configs", key)
-        if record is None:
-            self.store.set_state("config", "configs", key, UNFILLED_STATE, key=key, value=None, source=None)
-            record = self.store.get("configs", key)
-        if target != record["state"]:
-            self.store.transition("config", "configs", key, target)
+        if self.store.get("configs", key) is None:
+            raise BackendError(VALIDATION_ERROR, f"配置项未登记：{key}")
+        # 值/来源/状态合法性先于任何落库；缺来源不得污染状态机（AC-BG-03、BR-07）
         if target in (FILLED_STATE, EFFECTIVE_STATE):
             if obj.get("value") in (None, "") or not obj.get("source"):
                 raise BackendError(VALIDATION_ERROR, "回填配置项必须显式给出值与可追溯来源")
-            self.store.put("configs", key, {
-                **self.store.get("configs", key),
-                "value": obj["value"],
-                "source": obj["source"],
-                "effective_time": self.clock() if target == EFFECTIVE_STATE else None,
-                "operator": actor.name if actor else None,
-                "note": "由显式回填结论写入；本实现不内置建议数值",
-            })
-        self.authz.audit(actor, "config-change", key, target, {"source": obj.get("source")})
-        return self.get_config(key)
+
+        def write_all():
+            current = self.store.get("configs", key)
+            if target != current["state"]:
+                self.store.transition("config", "configs", key, target)
+            if target in (FILLED_STATE, EFFECTIVE_STATE):
+                self.store.put("configs", key, {
+                    **self.store.get("configs", key),
+                    "value": obj["value"],
+                    "source": obj["source"],
+                    "effective_time": self.clock() if target == EFFECTIVE_STATE else None,
+                    "operator": actor.name if actor else None,
+                    "note": "由显式回填结论写入；本实现不内置建议数值",
+                })
+            self.authz.audit(actor, "config-change", key, target, {"source": obj.get("source")})
+            return self.get_config(key)
+
+        return self.store.atomic(write_all)
 
     # ---------- master.query 语义动作 ----------
     def query(self, params: dict | None = None, actor=None) -> dict:

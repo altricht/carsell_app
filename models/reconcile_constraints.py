@@ -66,6 +66,19 @@ class ConstraintLayer:
         violations: list[str] = []
         applied: list[str] = []
 
+        # 层级协调必须在任何约束改写数值之前完成（AC-BT-08）：
+        # 预测链路已把协调结果经 ctx["reconciled"] 显式传入；组件单独调用时
+        # 在本函数开头对未经改写的 values 自行协调。
+        hierarchy_declared = "children" in values or "parent" in values or bool(ctx.get("hierarchy_declared"))
+        if hierarchy_declared:
+            reconciled = ctx.get("reconciled") or self.reconciler.reconcile(values, ctx)
+            if reconciled["judgement"] == JUDGEMENT_DISABLED and not reconciled["consistent"]:
+                violations.append("层级一致性：结构性精确比对不一致（容差数值判定未启用）")
+            elif not reconciled["consistent"]:
+                violations.append("层级一致性：超出配置容差")
+        else:
+            reconciled = {"consistent": True, "judgement": JUDGEMENT_DISABLED, "note": "未声明层级，不启用层级一致性数值判定", "reconciler": self.reconciler.name}
+
         # 非负：负值显式拒绝，不补零、不静默修正
         for key in ("point", "p10", "p50", "p90"):
             value = values.get(key)
@@ -87,17 +100,6 @@ class ConstraintLayer:
             if isinstance(children, list):
                 values["children"] = [min(value, capacity) if isinstance(value, (int, float)) else value for value in children]
                 applied.append("产能封顶：children")
-
-        # 层级一致性：协调组件独立可替换；仅在层级被显式声明时执行校验
-        hierarchy_declared = "children" in values or "parent" in values or bool(ctx.get("hierarchy_declared"))
-        if hierarchy_declared:
-            reconciled = self.reconciler.reconcile(values, ctx)
-            if reconciled["judgement"] == JUDGEMENT_DISABLED and not reconciled["consistent"]:
-                violations.append("层级一致性：结构性精确比对不一致（容差数值判定未启用）")
-            elif not reconciled["consistent"]:
-                violations.append("层级一致性：超出配置容差")
-        else:
-            reconciled = {"consistent": True, "judgement": JUDGEMENT_DISABLED, "note": "未声明层级，不启用层级一致性数值判定", "reconciler": self.reconciler.name}
 
         # 口径隔离：跨口径/未知口径不得静默汇总
         items = ctx.get("items")

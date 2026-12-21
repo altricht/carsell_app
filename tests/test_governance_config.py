@@ -5,7 +5,7 @@ import unittest
 from backend import create_backend
 from contracts.dispatch import SEMANTIC_ACTIONS
 from contracts.errors import JUDGEMENT_DISABLED, BackendError
-from fixtures_checks.demo_fixture import CAPABILITY_TOKENS, FIXTURE_SOURCE, FIXTURE_VERSION, fixture_actor, install_fixture
+from fixtures_checks.demo_fixture import CAPABILITY_TOKENS, FIXTURE_SOURCE, FIXTURE_VERSION, SAMPLE_FACTS, fixture_actor, install_fixture
 from governance.authz_audit import Actor
 from services.master_config import UNFILLED_CONFIG_KEYS
 
@@ -87,14 +87,22 @@ class GovernanceTests(unittest.TestCase):
             self.backend.master.enable_conversion({"source": FIXTURE_SOURCE}, self.actor)
         self.assertEqual(self.backend.master.measure_dictionary()["conversion"]["coefficient"], None)
 
-    def test_observability_five_kinds_and_failure_records(self):
+    def test_observability_five_kinds_from_real_chains(self):
+        """BR-08：五类监控记录由真实链路产生，不手工 monitor.record 自证。"""
         kinds = self.backend.monitor.kinds()
         self.assertEqual(set(kinds), {"ingest-task", "feature-drift", "model-accuracy", "api-latency", "failure-rate"})
-        self.backend.request("master.query", {"kind": "measures"}, self.actor)
-        self.backend.request("unknown.action", {}, self.actor)
-        for kind in kinds:
-            self.backend.monitor.record(kind, f"机制检查：{kind}")
-        self.backend.monitor.alert("failure-rate", "机制检查告警")
+        self.backend.request("master.query", {"kind": "measures"}, self.actor)  # api-latency
+        failed = self.backend.request("forecast.start", {"measure_type": "unknown"}, self.actor)
+        self.assertFalse(failed["ok"])  # failure-rate（分派异常路径）
+        self.backend.features.record_drift({"feature_id": "fixture-feature-1", "detail": "机制检查"}, self.actor)
+        self.backend.request("results.backtest-report", {"build": True, "report_id": "obs-report"}, self.actor)
+        self.backend.configure_source(
+            "obs-source",
+            {"kind": "records", "measure_type": "retail", "data_version": "fixture-data-v1",
+             "records": [dict(SAMPLE_FACTS[0], period="2026-12")]},
+            self.actor,
+        )
+        self.backend.ingest({"source_id": "obs-source", "batch_id": "obs-b1", "mode": "full"}, self.actor)
         rows = self.backend.monitor.records()
         self.assertTrue(all(kind in {row["kind"] for row in rows} for kind in kinds))
         self.assertTrue(any(row.get("alert") for row in rows))
@@ -110,7 +118,8 @@ class GovernanceTests(unittest.TestCase):
         self.assertIn("不用于验收", enabled["note"] + enabled["label"])
         self.assertTrue(set(CAPABILITY_TOKENS) <= set(fixture_actor().permissions))
 
-    def test_backend_code_only_in_carsell_app_and_no_credentials(self):
+    def test_checkout_name_and_banned_strings_only(self):
+        """BR-08：本用例只做检出目录名与禁用串检查；跨仓库落位由 test_review_regressions.py 独立核对。"""
         import os
 
         root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

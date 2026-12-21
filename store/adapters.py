@@ -20,10 +20,18 @@ class StorageAdapter:
     def get(self, table: str, key: str) -> dict | None:  # pragma: no cover - 接口
         raise NotImplementedError
 
+    def delete(self, table: str, key: str) -> None:  # pragma: no cover - 接口
+        """作废幂等预留等机制记录；不删除业务对象或历史日志。"""
+        raise NotImplementedError
+
     def list(self, table: str) -> list[dict]:  # pragma: no cover - 接口
         raise NotImplementedError
 
     def append(self, log: str, record: dict) -> int:  # pragma: no cover - 接口
+        raise NotImplementedError
+
+    def patch_log_entry(self, log: str, index: int, patch: dict) -> dict:  # pragma: no cover - 接口
+        """事务内补齐追加记录的机制留痕（不改变业务数值）。"""
         raise NotImplementedError
 
     def read_log(self, log: str) -> list[dict]:  # pragma: no cover - 接口
@@ -59,10 +67,20 @@ class InMemoryStorageAdapter(StorageAdapter):
     def list(self, table: str) -> list[dict]:
         return [copy.deepcopy(row) for row in self._tables.get(table, {}).values()]
 
+    def delete(self, table: str, key: str) -> None:
+        self._tables.get(table, {}).pop(str(key), None)
+
     def append(self, log: str, record: dict) -> int:
         rows = self._logs.setdefault(log, [])
         rows.append(copy.deepcopy(dict(record)))
         return len(rows) - 1
+
+    def patch_log_entry(self, log: str, index: int, patch: dict) -> dict:
+        rows = self._logs.setdefault(log, [])
+        if index < 0 or index >= len(rows):
+            raise IndexError(f"追加日志条目不存在：{log}[{index}]")
+        rows[index].update(copy.deepcopy(dict(patch)))
+        return copy.deepcopy(rows[index])
 
     def read_log(self, log: str) -> list[dict]:
         return [copy.deepcopy(row) for row in self._logs.get(log, [])]

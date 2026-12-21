@@ -57,7 +57,7 @@ STATE_MACHINES = {
     "batch": {
         "接入中": {"质量校验"},
         "质量校验": {"通过", "不通过", "已登记豁免"},
-        "不通过": {"已登记豁免"},
+        "不通过": {"已登记豁免", "质量校验"},  # 失败重跑：登记有效豁免后同批次可重跑（AC-BT-02）
         "通过": set(),
         "已登记豁免": set(),
     },
@@ -113,6 +113,10 @@ class DomainStore:
 
     def read(self, log: str) -> list[dict]:
         return self.adapter.read_log(log)
+
+    def annotate_log(self, log: str, index: int, patch: dict) -> dict:
+        """事务内补齐追加记录的机制留痕（如真实执行 trace），不改变业务数值。"""
+        return self.adapter.patch_log_entry(log, index, patch)
 
     def atomic(self, fn: Callable[[], object]) -> object:
         """结果与状态、审计在同一事务边界一次性写入；失败整体恢复（AC-BT-04）。"""
@@ -201,6 +205,10 @@ class DomainStore:
         record = {"key": key, "kind": kind, "payload": payload if isinstance(payload, dict) else {"value": payload}}
         self.put("idempotency", key, record)
         return record, True
+
+    def release(self, kind: str, payload: object) -> None:
+        """作废未完成的幂等预留，使失败重跑可重新执行门禁/创建任务（BR-05/06 补偿）。"""
+        self.adapter.delete("idempotency", f"{kind}:{self.fingerprint(payload)}")
 
     # ---------- 失败与半成品保护 ----------
     def require_success(self, task_id: str) -> dict:

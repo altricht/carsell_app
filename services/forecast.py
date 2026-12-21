@@ -10,11 +10,12 @@ from __future__ import annotations
 
 from typing import Callable
 
-from contracts.errors import BackendError, TASK_FAILED, VALIDATION_ERROR, TaskView
+from contracts.errors import QUALITY_BLOCKED, BackendError, TASK_FAILED, VALIDATION_ERROR, TaskView
 from contracts.normalize import VERSION_UNCONFIGURED, normalize_task_state, require_four_elements
 from governance.authz_audit import AuthzAudit, require_params
 from governance.observability import Observability
-from models.reconcile_constraints import CONSTRAINT_ORDER, ConstraintLayer
+from ingest.quality_gate import QualityGate
+from models.reconcile_constraints import ConstraintLayer
 from models.training_backtest import TrainingBacktest
 from services.master_config import UNFILLED_CONFIG_KEYS, MasterConfigService
 from store.domains import DomainStore
@@ -34,6 +35,7 @@ class ForecastService:
         training: TrainingBacktest,
         constraints: ConstraintLayer,
         clock: Callable[[], str],
+        quality: QualityGate | None = None,
     ) -> None:
         self.store = store
         self.authz = authz
@@ -42,14 +44,23 @@ class ForecastService:
         self.training = training
         self.constraints = constraints
         self.clock = clock
+        self.quality = quality
 
     # ---------- 四版本锁定 ----------
     def lock_versions(self, params: dict) -> dict:
+        if self.quality is None:
+            raise BackendError(QUALITY_BLOCKED, "质量门禁未注入，fail-closed 拒绝四版本锁定")
         facts = [row for row in self.store.facts() if row.get("measure_type") == params.get("measure_type")]
         data_version = params.get("data_version") or (facts[-1]["data_version"] if facts else None)
+        if data_version:
+            self.quality.assert_data_version(data_version)  # 未过门禁且无有效豁免的数据版本不进入锁定
         features = self.store.list("features")
         feature_version = params.get("feature_version") or (features[-1]["version"] if features else None)
-        model_version = self.training.approved_model_version() or params.get("model_version")
+        approved = self.training.approved_model_version()
+        requested_model = params.get("model_version")
+        if requested_model is not None and requested_model != approved:
+            raise BackendError(VALIDATION_ERROR, f"模型版本未经上线审批，不允许四版本锁定：{requested_model}")
+        model_version = approved
         params_snapshot = {
             "horizon": params.get("horizon"),
             "level": params.get("level"),
@@ -89,26 +100,34 @@ class ForecastService:
             "versions": {key: versions[key] for key in ("data_version", "feature_version", "model_version")},
             "params_snapshot": versions["params_snapshot"],
         }
-        idem, created = self.store.reserve("task", canonical)
-        task_id = idem["key"]
-        if not created:
-            existing = self.store.get("tasks", task_id)
-            return {
-                "task_id": task_id,
-                "state": existing["state"] if existing else "待执行",
-                "reused": True,
-                "four_versions": existing["versions"] if existing else versions,
-            }
-        record = self.store.set_state(
-            "task", "tasks", task_id, "待执行",
-            task_id=task_id, measure_type=measure, level=obj["level"], horizon=obj["horizon"],
-            region=obj["region"], brand=obj["brand"], scenario=obj.get("scenario"),
-            assumptions=obj.get("assumptions"), versions=versions,
-            operator=actor.name if actor else None, time=self.clock(), trace=[], result_version=None,
-        )
-        self.store.set_state("version", "versions", task_id, "已生成")
-        self.authz.audit(actor, "forecast-start", task_id, "待执行", {"four_versions": list(versions.keys())})
-        return {"task_id": task_id, "state": record["state"], "reused": False, "four_versions": versions}
+        def create_all():
+            # 幂等预留 + 任务/版本创建 + 审计在同一事务边界，失败整体回滚（AC-BT-04、BR-06）
+            idem, created = self.store.reserve("task", canonical)
+            task_id = idem["key"]
+            if not created:
+                existing = self.store.get("tasks", task_id)
+                if existing is not None:
+                    return {
+                        "task_id": task_id,
+                        "state": existing["state"],
+                        "reused": True,
+                        "four_versions": existing["versions"],
+                    }
+                # 幽灵幂等记录：不伪造「待执行」，作废后在同一事务内重建
+                self.store.release("task", canonical)
+                self.store.reserve("task", canonical)
+            record = self.store.set_state(
+                "task", "tasks", task_id, "待执行",
+                task_id=task_id, measure_type=measure, level=obj["level"], horizon=obj["horizon"],
+                region=obj["region"], brand=obj["brand"], scenario=obj.get("scenario"),
+                assumptions=obj.get("assumptions"), versions=versions,
+                operator=actor.name if actor else None, time=self.clock(), trace=[], result_version=None,
+            )
+            self.store.set_state("version", "versions", task_id, "已生成")
+            self.authz.audit(actor, "forecast-start", task_id, "待执行", {"four_versions": list(versions.keys())})
+            return {"task_id": task_id, "state": record["state"], "reused": False, "four_versions": versions}
+
+        return self.store.atomic(create_all)
 
     # ---------- 状态查询（task.refresh） ----------
     def status(self, params: dict | None = None, actor=None) -> dict:
@@ -165,6 +184,7 @@ class ForecastService:
         fail_at = attempt.get("fail_at")
         if fail_at == "inference":
             raise RuntimeError("机制夹具模拟：推理阶段失败")
+        gate = self.quality.assert_data_version(task["versions"]["data_version"])
         history = [
             row["volume"]
             for row in self.store.facts(task["versions"]["data_version"])
@@ -185,7 +205,13 @@ class ForecastService:
         if "children" in attempt:
             values["children"] = list(attempt["children"])
             values["parent"] = attempt.get("parent")
-        constraint = self.constraints.apply({"values": values}, context)
+        # 顺序：协调（对原始 values）→ 约束层 → 四要素 → 版本化一次性写入 → 审计 → 监控
+        # trace 由真实调用逐项追加，不复制常量（AC-BT-08、BR-03）
+        trace: list[str] = []
+        reconciled = self.constraints.reconciler.reconcile(values, context)
+        trace.append("层级协调")
+        constraint = self.constraints.apply({"values": values}, {**context, "reconciled": reconciled})
+        trace.append("约束层")
         if fail_at == "constraints":
             raise RuntimeError("机制夹具模拟：约束层阶段失败")
         if constraint["violations"]:
@@ -209,23 +235,32 @@ class ForecastService:
             "version": {**task["versions"], "active_pointer": version_key, "operator": task.get("operator"), "time": self.clock()},
             "constraint_applied": constraint["applied"],
             "reconciler": constraint["reconciler"],
-            "trace": list(CONSTRAINT_ORDER),
+            "gate": gate["gate"],
+            "gate_batch_id": gate["batch_id"],
             "time": self.clock(),
         }
         require_four_elements(result)  # 四要素不齐备不允许进入写入事务
 
         def write_all():
+            trace.append("版本化一次性写入")
             if fail_at == "write":
                 raise RuntimeError("机制夹具模拟：写入阶段失败（事务整体回滚）")
-            self.store.append_versioned("results", result, version_key)
             self.store.set_active_pointer("results", version_key)
             self.store.transition("task", "tasks", task_id, "成功")
             record = self.store.get("tasks", task_id)
             record["result_version"] = version_key
-            record["trace"] = list(CONSTRAINT_ORDER)
             self.store.put("tasks", task_id, record)
-            self.authz.audit(actor, "result-write", version_key, "成功", {"task_id": task_id, "trace": list(CONSTRAINT_ORDER)})
+            self.store.append_versioned("results", {**result, "trace": list(trace)}, version_key)
+            result_index = len(self.store.read("results")) - 1
+            self.authz.audit(actor, "result-write", version_key, "成功", {"task_id": task_id, "trace": list(trace)})
+            trace.append("审计")
             self.monitor.record("api-latency", f"结果写入：{version_key}")
+            trace.append("监控")
+            # 同一事务内把真实执行序列补齐到结果记录与任务记录（不改数值）
+            self.store.annotate_log("results", result_index, {"trace": list(trace)})
+            record = self.store.get("tasks", task_id)
+            record["trace"] = list(trace)
+            self.store.put("tasks", task_id, record)
 
         self.store.atomic(write_all)
         return {"version_key": version_key}

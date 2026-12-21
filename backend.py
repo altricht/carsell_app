@@ -93,7 +93,7 @@ class Backend:
         self.features = FeatureRegistry(self.store, self.authz, self.monitor, self.clock)
         self.training = TrainingBacktest(self.store, self.authz, self.monitor, self.clock)
         self.constraints = ConstraintLayer()
-        self.forecast = ForecastService(self.store, self.authz, self.monitor, self.master, self.training, self.constraints, self.clock)
+        self.forecast = ForecastService(self.store, self.authz, self.monitor, self.master, self.training, self.constraints, self.clock, quality=self.quality)
         self.scenario = ScenarioService(self.store, self.authz, self.clock)
         self.deviation = DeviationService(self.store, self.authz, self.monitor, self.master, self.quality, self.clock)
         self.version = VersionService(self.store, self.authz, self.monitor, self.clock)
@@ -119,6 +119,8 @@ class Backend:
             check_direction(category, action)
             scope = {key: (params or {}).get(key) for key in ("region", "brand") if (params or {}).get(key) is not None}
             self.authz.authorize(actor, action, scope)
+            # 读侧响应前按对象记录复核行级范围（fail-closed），不能只信请求里声明的 region/brand
+            self.authz.check_object_scope(actor, action, params or {}, scope)
             self.monitor.record("api-latency", f"语义分派：{action}")
             component, handler_name, _bm = ACTION_CAPABILITIES[action]
             handler = getattr(self.capabilities[component], handler_name)
@@ -141,18 +143,23 @@ class Backend:
     # ---------- 入向 / 非前端契约类别的能力级入口（不新增语义动作） ----------
     def ingest(self, params: dict, actor: Actor | None = None) -> dict:
         self.authz.authorize(actor, "data-ingest", None)
+        # 入向入口先复核数据源配置可解析的范围；单行事实在 B3 写入前 fail-closed 逐行复核
+        self.authz.check_object_scope(actor, "data-ingest", params, strict=False)
         return self.scheduler.run_batch(params, actor)
 
     def configure_source(self, source_id: str, config: dict, actor: Actor | None = None) -> dict:
         self.authz.authorize(actor, "data-ingest", None)
+        self.authz.check_object_scope(actor, "data-ingest", {"source_id": source_id, **config}, strict=False)
         return self.scheduler.configure_source(source_id, config, actor)
 
     def backfill(self, params: dict, actor: Actor | None = None) -> dict:
         self.authz.authorize(actor, "actuals-backfill", None)
+        self.authz.check_object_scope(actor, "actuals-backfill", params)
         return self.deviation.backfill(params, actor)
 
     def downstream(self, params: dict, actor: Actor | None = None) -> dict:
         self.authz.authorize(actor, "downstream-integration", None)
+        self.authz.check_object_scope(actor, "downstream-integration", params)
         return self.export.downstream_read(params, actor)
 
     # ---------- 契约与装配登记（VBU-1 结构检查用） ----------

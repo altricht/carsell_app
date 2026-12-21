@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Callable
 
-from contracts.errors import BackendError, VALIDATION_ERROR
+from contracts.errors import QUALITY_BLOCKED, BackendError, VALIDATION_ERROR
 from governance.authz_audit import AuthzAudit, require_params
 from governance.observability import Observability
 from store.domains import DomainStore
@@ -120,12 +120,18 @@ class IngestScheduler:
         mode = obj.get("mode", "full")
         if mode not in INGEST_MODES:
             raise BackendError(VALIDATION_ERROR, f"未知接入模式：{mode}")
-        idem, created = self.store.reserve("batch", {"source_id": obj["source_id"], "batch_id": obj["batch_id"]})
+        idem_payload = {"source_id": obj["source_id"], "batch_id": obj["batch_id"]}
+        idem, created = self.store.reserve("batch", idem_payload)
         if not created:
             existing = self.store.get("batches", obj["batch_id"])
             return {"batch_id": obj["batch_id"], "reused": True, "state": existing["state"] if existing else None, "facts_written": 0}
 
-        self.store.set_state("batch", "batches", obj["batch_id"], "接入中", source_id=obj["source_id"], mode=mode)
+        current_batch = self.store.get("batches", obj["batch_id"])
+        if current_batch is None:
+            self.store.set_state("batch", "batches", obj["batch_id"], "接入中", source_id=obj["source_id"], mode=mode)
+        elif current_batch["state"] == "不通过":
+            # 门禁拒绝后已登记有效豁免：同批次失败重跑（AC-BT-02），不新增事实、不重复门禁结论
+            self.store.transition("batch", "batches", obj["batch_id"], "质量校验")
         attempt_plan = list(obj.get("attempt_plan") or [None])  # 节奏由调用方配置，代码不内置次数
         cursor = None if mode == "full" else self.store.adapter.pointer(f"cursor:{obj['source_id']}")
         adapter = self.registry.resolve(source["kind"])
@@ -151,26 +157,46 @@ class IngestScheduler:
         for row in rows:
             fact = {key: value for key, value in row.items() if key != "_cursor"}
             fact.setdefault("measure_type", source["measure_type"])
-            fact.setdefault("data_version", source["data_version"])
+            # 事实的数据版本必须与数据源声明一致，否则门禁结论会关联到错误的版本
+            if fact.get("data_version") not in (None, source["data_version"]):
+                raise BackendError(VALIDATION_ERROR, f"事实数据版本与数据源声明不一致：{fact['data_version']}")
+            fact["data_version"] = source["data_version"]
             fact.setdefault("etl_time", self.clock())
+            fact.setdefault("batch_id", obj["batch_id"])  # 事实可追溯到门禁批次（预测取数复核用）
             # 事实写入关联有效主数据版本；无有效版本拒绝（AC-BD-02）
             master = getattr(self, "master", None)
             variant = fact.get("variant_id")
             if master is not None and variant:
                 if master.effective_version(variant, self.clock()) is None:
                     raise BackendError(VALIDATION_ERROR, f"车型款无有效主数据版本，拒绝事实写入：{variant}")
+                history = master.history(variant)
+                if history and history[-1].get("brand"):
+                    fact.setdefault("brand", history[-1]["brand"])
+            # 入向单行事实的行级范围 fail-closed 复核（区域/品牌不解析即拒绝）
+            self.authz.authorize_row(actor, "data-ingest", {"region": fact.get("region"), "brand": fact.get("brand")})
             facts.append(fact)
 
-        self.store.transition("batch", "batches", obj["batch_id"], "质量校验")
+        if self.store.get("batches", obj["batch_id"])["state"] == "接入中":
+            self.store.transition("batch", "batches", obj["batch_id"], "质量校验")
         report = self.quality.evaluate(obj["batch_id"], facts, actor=actor, declared_measure=source["measure_type"])
         exemption_id = obj.get("exemption_id")
-        decision = self.quality.decide(report, exemption_id)
+        try:
+            decision = self.quality.decide(report, exemption_id)
+        except BackendError as exc:
+            if exc.category == QUALITY_BLOCKED:
+                # 补偿：作废门禁前的幂等预留，使「登记有效豁免 → 同批次重跑」可用
+                self.store.release("batch", idem_payload)
+                self.monitor.alert("ingest-task", f"门禁拒绝，幂等预留已作废，可登记有效豁免后同批次重跑：{obj['batch_id']}")
+            raise
 
         def write_all():
-            written = [self.store.put_fact(fact) for fact in facts]
             target = "已登记豁免" if decision.get("exemption") else "通过"
+            written = [self.store.put_fact(fact) for fact in facts]
             self.store.transition("batch", "batches", obj["batch_id"], target)
-            self.store.append("quality_gates", {"batch_id": obj["batch_id"], **decision, "time": self.clock()})
+            self.store.append("quality_gates", {
+                "batch_id": obj["batch_id"], **decision,
+                "data_version": source["data_version"], "time": self.clock(),
+            })
             if mode == "incremental":
                 self.store.adapter.set_pointer(f"cursor:{obj['source_id']}", last_cursor)
             self.authz.audit(actor, "batch-ingest", obj["batch_id"], target, {"report_id": report["report_id"], "facts": len(written)})
