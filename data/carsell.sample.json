@@ -1,0 +1,2264 @@
+{
+  "meta": {
+    "data_version": "sample-2026-12-30",
+    "measure_type": "retail",
+    "generated_at": "2026-12-30",
+    "source_kind": "sample",
+    "source_note": "演示样例数据，非真实市场统计：厂商与车型均为占位标识，销量与预测点为确定性构造的演示数值，仅用于验证页面渲染与交互。真实厂商清单、统一口径、数据来源与授权待 Q3/Q4/Q6 确认后替换。"
+  },
+  "categories": [
+    "乘用车",
+    "SUV",
+    "MPV",
+    "双门轿跑",
+    "房车",
+    "越野车"
+  ],
+  "makers": [
+    {
+      "maker_id": "maker-1",
+      "name": "示例厂商 A"
+    },
+    {
+      "maker_id": "maker-2",
+      "name": "示例厂商 B"
+    },
+    {
+      "maker_id": "maker-3",
+      "name": "示例厂商 C"
+    },
+    {
+      "maker_id": "maker-4",
+      "name": "示例厂商 D"
+    }
+  ],
+  "models": [
+    {
+      "model_id": "sample-a1",
+      "name": "示例车型 A1",
+      "category": "乘用车",
+      "maker": "示例厂商 A"
+    },
+    {
+      "model_id": "sample-a2",
+      "name": "示例车型 A2",
+      "category": "SUV",
+      "maker": "示例厂商 A"
+    },
+    {
+      "model_id": "sample-a3",
+      "name": "示例车型 A3",
+      "category": "MPV",
+      "maker": "示例厂商 A"
+    },
+    {
+      "model_id": "sample-b1",
+      "name": "示例车型 B1",
+      "category": "双门轿跑",
+      "maker": "示例厂商 B"
+    },
+    {
+      "model_id": "sample-b2",
+      "name": "示例车型 B2",
+      "category": "房车",
+      "maker": "示例厂商 B"
+    },
+    {
+      "model_id": "sample-b3",
+      "name": "示例车型 B3",
+      "category": "越野车",
+      "maker": "示例厂商 B"
+    },
+    {
+      "model_id": "sample-c1",
+      "name": "示例车型 C1",
+      "category": "乘用车",
+      "maker": "示例厂商 C"
+    },
+    {
+      "model_id": "sample-c2",
+      "name": "示例车型 C2",
+      "category": "SUV",
+      "maker": "示例厂商 C"
+    },
+    {
+      "model_id": "sample-c3",
+      "name": "示例车型 C3",
+      "category": "MPV",
+      "maker": "示例厂商 C"
+    },
+    {
+      "model_id": "sample-d1",
+      "name": "示例车型 D1",
+      "category": "双门轿跑",
+      "maker": "示例厂商 D"
+    },
+    {
+      "model_id": "sample-d2",
+      "name": "示例车型 D2",
+      "category": "房车",
+      "maker": "示例厂商 D"
+    },
+    {
+      "model_id": "sample-d3",
+      "name": "示例车型 D3",
+      "category": "越野车",
+      "maker": "示例厂商 D"
+    }
+  ],
+  "sales": [
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2025-01",
+      "volume": 760
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2025-02",
+      "volume": 804
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2025-03",
+      "volume": 839
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2025-04",
+      "volume": 856
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2025-05",
+      "volume": 852
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2025-06",
+      "volume": 830
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2025-07",
+      "volume": 796
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2025-08",
+      "volume": 762
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2025-09",
+      "volume": 739
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2025-10",
+      "volume": 733
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2025-11",
+      "volume": 750
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2025-12",
+      "volume": 786
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2026-01",
+      "volume": 833
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2026-02",
+      "volume": 881
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2026-03",
+      "volume": 918
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2026-04",
+      "volume": 936
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2026-05",
+      "volume": 932
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2026-06",
+      "volume": 907
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2026-07",
+      "volume": 869
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2026-08",
+      "volume": 832
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2026-09",
+      "volume": 805
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2026-10",
+      "volume": 799
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2026-11",
+      "volume": 816
+    },
+    {
+      "model_id": "sample-a1",
+      "measure_type": "retail",
+      "month": "2026-12",
+      "volume": 855
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2025-01",
+      "volume": 898
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2025-02",
+      "volume": 936
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2025-03",
+      "volume": 956
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2025-04",
+      "volume": 951
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2025-05",
+      "volume": 926
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2025-06",
+      "volume": 889
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2025-07",
+      "volume": 851
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2025-08",
+      "volume": 825
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2025-09",
+      "volume": 819
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2025-10",
+      "volume": 837
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2025-11",
+      "volume": 877
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2025-12",
+      "volume": 930
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2026-01",
+      "volume": 984
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2026-02",
+      "volume": 1026
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2026-03",
+      "volume": 1046
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2026-04",
+      "volume": 1041
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2026-05",
+      "volume": 1013
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2026-06",
+      "volume": 971
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2026-07",
+      "volume": 929
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2026-08",
+      "volume": 900
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2026-09",
+      "volume": 893
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2026-10",
+      "volume": 912
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2026-11",
+      "volume": 955
+    },
+    {
+      "model_id": "sample-a2",
+      "measure_type": "retail",
+      "month": "2026-12",
+      "volume": 1012
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2025-01",
+      "volume": 1032
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2025-02",
+      "volume": 1053
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2025-03",
+      "volume": 1049
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2025-04",
+      "volume": 1021
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2025-05",
+      "volume": 980
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2025-06",
+      "volume": 939
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2025-07",
+      "volume": 909
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2025-08",
+      "volume": 903
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2025-09",
+      "volume": 923
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2025-10",
+      "volume": 967
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2025-11",
+      "volume": 1026
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2025-12",
+      "volume": 1085
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2026-01",
+      "volume": 1131
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2026-02",
+      "volume": 1154
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2026-03",
+      "volume": 1148
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2026-04",
+      "volume": 1117
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2026-05",
+      "volume": 1072
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2026-06",
+      "volume": 1025
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2026-07",
+      "volume": 993
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2026-08",
+      "volume": 985
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2026-09",
+      "volume": 1007
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2026-10",
+      "volume": 1054
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2026-11",
+      "volume": 1117
+    },
+    {
+      "model_id": "sample-a3",
+      "measure_type": "retail",
+      "month": "2026-12",
+      "volume": 1181
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2025-01",
+      "volume": 1150
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2025-02",
+      "volume": 1145
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2025-03",
+      "volume": 1115
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2025-04",
+      "volume": 1070
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2025-05",
+      "volume": 1025
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2025-06",
+      "volume": 993
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2025-07",
+      "volume": 986
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2025-08",
+      "volume": 1008
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2025-09",
+      "volume": 1056
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2025-10",
+      "volume": 1120
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2025-11",
+      "volume": 1185
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2025-12",
+      "volume": 1235
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2026-01",
+      "volume": 1260
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2026-02",
+      "volume": 1254
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2026-03",
+      "volume": 1220
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2026-04",
+      "volume": 1170
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2026-05",
+      "volume": 1120
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2026-06",
+      "volume": 1084
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2026-07",
+      "volume": 1076
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2026-08",
+      "volume": 1100
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2026-09",
+      "volume": 1152
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2026-10",
+      "volume": 1221
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2026-11",
+      "volume": 1290
+    },
+    {
+      "model_id": "sample-b1",
+      "measure_type": "retail",
+      "month": "2026-12",
+      "volume": 1344
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2025-01",
+      "volume": 1239
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2025-02",
+      "volume": 1207
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2025-03",
+      "volume": 1158
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2025-04",
+      "volume": 1109
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2025-05",
+      "volume": 1075
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2025-06",
+      "volume": 1067
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2025-07",
+      "volume": 1091
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2025-08",
+      "volume": 1144
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2025-09",
+      "volume": 1213
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2025-10",
+      "volume": 1283
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2025-11",
+      "volume": 1338
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2025-12",
+      "volume": 1364
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2026-01",
+      "volume": 1358
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2026-02",
+      "volume": 1321
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2026-03",
+      "volume": 1268
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2026-04",
+      "volume": 1213
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2026-05",
+      "volume": 1175
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2026-06",
+      "volume": 1166
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2026-07",
+      "volume": 1191
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2026-08",
+      "volume": 1248
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2026-09",
+      "volume": 1322
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2026-10",
+      "volume": 1398
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2026-11",
+      "volume": 1457
+    },
+    {
+      "model_id": "sample-b2",
+      "measure_type": "retail",
+      "month": "2026-12",
+      "volume": 1485
+    },
+    {
+      "model_id": "sample-b3",
+      "measure_type": "retail",
+      "month": "2026-07",
+      "volume": 1342
+    },
+    {
+      "model_id": "sample-b3",
+      "measure_type": "retail",
+      "month": "2026-08",
+      "volume": 1423
+    },
+    {
+      "model_id": "sample-b3",
+      "measure_type": "retail",
+      "month": "2026-09",
+      "volume": 1504
+    },
+    {
+      "model_id": "sample-b3",
+      "measure_type": "retail",
+      "month": "2026-10",
+      "volume": 1567
+    },
+    {
+      "model_id": "sample-b3",
+      "measure_type": "retail",
+      "month": "2026-11",
+      "volume": 1598
+    },
+    {
+      "model_id": "sample-b3",
+      "measure_type": "retail",
+      "month": "2026-12",
+      "volume": 1589
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2025-01",
+      "volume": 1330
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2025-02",
+      "volume": 1408
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2025-03",
+      "volume": 1468
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2025-04",
+      "volume": 1498
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2025-05",
+      "volume": 1491
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2025-06",
+      "volume": 1452
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2025-07",
+      "volume": 1394
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2025-08",
+      "volume": 1334
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2025-09",
+      "volume": 1293
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2025-10",
+      "volume": 1283
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2025-11",
+      "volume": 1312
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2025-12",
+      "volume": 1375
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2026-01",
+      "volume": 1458
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2026-02",
+      "volume": 1542
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2026-03",
+      "volume": 1607
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2026-04",
+      "volume": 1639
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2026-05",
+      "volume": 1630
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2026-06",
+      "volume": 1586
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2026-07",
+      "volume": 1522
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2026-08",
+      "volume": 1456
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2026-09",
+      "volume": 1409
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2026-10",
+      "volume": 1398
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2026-11",
+      "volume": 1429
+    },
+    {
+      "model_id": "sample-c1",
+      "measure_type": "retail",
+      "month": "2026-12",
+      "volume": 1496
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2025-01",
+      "volume": 1496
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2025-02",
+      "volume": 1561
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2025-03",
+      "volume": 1593
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2025-04",
+      "volume": 1586
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2025-05",
+      "volume": 1544
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2025-06",
+      "volume": 1482
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2025-07",
+      "volume": 1419
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2025-08",
+      "volume": 1374
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2025-09",
+      "volume": 1365
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2025-10",
+      "volume": 1395
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2025-11",
+      "volume": 1462
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2025-12",
+      "volume": 1550
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2026-01",
+      "volume": 1640
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2026-02",
+      "volume": 1709
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2026-03",
+      "volume": 1743
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2026-04",
+      "volume": 1734
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2026-05",
+      "volume": 1688
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2026-06",
+      "volume": 1619
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2026-07",
+      "volume": 1549
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2026-08",
+      "volume": 1499
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2026-09",
+      "volume": 1488
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2026-10",
+      "volume": 1520
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2026-11",
+      "volume": 1592
+    },
+    {
+      "model_id": "sample-c2",
+      "measure_type": "retail",
+      "month": "2026-12",
+      "volume": 1687
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2025-01",
+      "volume": 1652
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2025-02",
+      "volume": 1685
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2025-03",
+      "volume": 1678
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2025-04",
+      "volume": 1634
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2025-05",
+      "volume": 1569
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2025-06",
+      "volume": 1502
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2025-07",
+      "volume": 1455
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2025-08",
+      "volume": 1445
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2025-09",
+      "volume": 1477
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2025-10",
+      "volume": 1548
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2025-11",
+      "volume": 1642
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2025-12",
+      "volume": 1736
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2026-01",
+      "volume": 1810
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2026-02",
+      "volume": 1846
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2026-03",
+      "volume": 1837
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2026-04",
+      "volume": 1788
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2026-05",
+      "volume": 1715
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2026-06",
+      "volume": 1640
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2026-07",
+      "volume": 1588
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2026-08",
+      "volume": 1576
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2026-09",
+      "volume": 1611
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2026-10",
+      "volume": 1687
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2026-11",
+      "volume": 1788
+    },
+    {
+      "model_id": "sample-c3",
+      "measure_type": "retail",
+      "month": "2026-12",
+      "volume": 1890
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2025-01",
+      "volume": 1777
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2025-02",
+      "volume": 1769
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2025-03",
+      "volume": 1723
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2025-04",
+      "volume": 1654
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2025-05",
+      "volume": 1583
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2025-06",
+      "volume": 1534
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2025-07",
+      "volume": 1523
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2025-08",
+      "volume": 1558
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2025-09",
+      "volume": 1632
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2025-10",
+      "volume": 1731
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2025-11",
+      "volume": 1831
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2025-12",
+      "volume": 1909
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2026-01",
+      "volume": 1947
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2026-02",
+      "volume": 1937
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2026-03",
+      "volume": 1886
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2026-04",
+      "volume": 1809
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2026-05",
+      "volume": 1731
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2026-06",
+      "volume": 1676
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2026-07",
+      "volume": 1663
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2026-08",
+      "volume": 1699
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2026-09",
+      "volume": 1780
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2026-10",
+      "volume": 1886
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2026-11",
+      "volume": 1994
+    },
+    {
+      "model_id": "sample-d1",
+      "measure_type": "retail",
+      "month": "2026-12",
+      "volume": 2078
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2025-01",
+      "volume": 1858
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2025-02",
+      "volume": 1810
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2025-03",
+      "volume": 1737
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2025-04",
+      "volume": 1663
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2025-05",
+      "volume": 1612
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2025-06",
+      "volume": 1601
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2025-07",
+      "volume": 1637
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2025-08",
+      "volume": 1715
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2025-09",
+      "volume": 1819
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2025-10",
+      "volume": 1925
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2025-11",
+      "volume": 2007
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2025-12",
+      "volume": 2047
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2026-01",
+      "volume": 2036
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2026-02",
+      "volume": 1982
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2026-03",
+      "volume": 1902
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2026-04",
+      "volume": 1819
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2026-05",
+      "volume": 1762
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2026-06",
+      "volume": 1748
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2026-07",
+      "volume": 1787
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2026-08",
+      "volume": 1871
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2026-09",
+      "volume": 1984
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2026-10",
+      "volume": 2097
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2026-11",
+      "volume": 2185
+    },
+    {
+      "model_id": "sample-d2",
+      "measure_type": "retail",
+      "month": "2026-12",
+      "volume": 2227
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2025-01",
+      "volume": 1895
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2025-02",
+      "volume": 1819
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2025-03",
+      "volume": 1742
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2025-04",
+      "volume": 1688
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2025-05",
+      "volume": 1676
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2025-06",
+      "volume": 1715
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2025-07",
+      "volume": 1797
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2025-08",
+      "volume": 1906
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2025-09",
+      "volume": 2017
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2025-10",
+      "volume": 2103
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2025-11",
+      "volume": 2144
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2025-12",
+      "volume": 2134
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2026-01",
+      "volume": 2077
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2026-02",
+      "volume": 1993
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2026-03",
+      "volume": 1907
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2026-04",
+      "volume": 1847
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2026-05",
+      "volume": 1832
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2026-06",
+      "volume": 1873
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2026-08",
+      "volume": 2079
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2026-09",
+      "volume": 2198
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2026-10",
+      "volume": 2291
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2026-11",
+      "volume": 2335
+    },
+    {
+      "model_id": "sample-d3",
+      "measure_type": "retail",
+      "month": "2026-12",
+      "volume": 2322
+    }
+  ],
+  "forecasts": {
+    "sample-a1": {
+      "measure_type": "retail",
+      "points": [
+        {
+          "month": "2027-01",
+          "value": 906
+        },
+        {
+          "month": "2027-02",
+          "value": 958
+        },
+        {
+          "month": "2027-03",
+          "value": 998
+        },
+        {
+          "month": "2027-04",
+          "value": 1017
+        },
+        {
+          "month": "2027-05",
+          "value": 1011
+        },
+        {
+          "month": "2027-06",
+          "value": 983
+        },
+        {
+          "month": "2027-07",
+          "value": 942
+        },
+        {
+          "month": "2027-08",
+          "value": 901
+        },
+        {
+          "month": "2027-09",
+          "value": 872
+        },
+        {
+          "month": "2027-10",
+          "value": 865
+        },
+        {
+          "month": "2027-11",
+          "value": 883
+        },
+        {
+          "month": "2027-12",
+          "value": 924
+        }
+      ]
+    },
+    "sample-a2": {
+      "measure_type": "retail",
+      "points": [
+        {
+          "month": "2027-01",
+          "value": 1070
+        },
+        {
+          "month": "2027-02",
+          "value": 1115
+        },
+        {
+          "month": "2027-03",
+          "value": 1136
+        },
+        {
+          "month": "2027-04",
+          "value": 1130
+        },
+        {
+          "month": "2027-05",
+          "value": 1099
+        },
+        {
+          "month": "2027-06",
+          "value": 1053
+        },
+        {
+          "month": "2027-07",
+          "value": 1007
+        },
+        {
+          "month": "2027-08",
+          "value": 975
+        },
+        {
+          "month": "2027-09",
+          "value": 966
+        },
+        {
+          "month": "2027-10",
+          "value": 987
+        },
+        {
+          "month": "2027-11",
+          "value": 1033
+        },
+        {
+          "month": "2027-12",
+          "value": 1094
+        }
+      ]
+    },
+    "sample-a3": {
+      "measure_type": "retail",
+      "points": [
+        {
+          "month": "2027-01",
+          "value": 1230
+        },
+        {
+          "month": "2027-02",
+          "value": 1254
+        },
+        {
+          "month": "2027-03",
+          "value": 1247
+        },
+        {
+          "month": "2027-04",
+          "value": 1213
+        },
+        {
+          "month": "2027-05",
+          "value": 1163
+        },
+        {
+          "month": "2027-06",
+          "value": 1112
+        },
+        {
+          "month": "2027-07",
+          "value": 1076
+        },
+        {
+          "month": "2027-08",
+          "value": 1067
+        },
+        {
+          "month": "2027-09",
+          "value": 1090
+        },
+        {
+          "month": "2027-10",
+          "value": 1141
+        },
+        {
+          "month": "2027-11",
+          "value": 1208
+        },
+        {
+          "month": "2027-12",
+          "value": 1277
+        }
+      ]
+    },
+    "sample-b1": {
+      "measure_type": "retail",
+      "points": [
+        {
+          "month": "2027-01",
+          "value": 1370
+        },
+        {
+          "month": "2027-02",
+          "value": 1363
+        },
+        {
+          "month": "2027-03",
+          "value": 1325
+        },
+        {
+          "month": "2027-04",
+          "value": 1271
+        },
+        {
+          "month": "2027-05",
+          "value": 1215
+        },
+        {
+          "month": "2027-06",
+          "value": 1176
+        },
+        {
+          "month": "2027-07",
+          "value": 1166
+        },
+        {
+          "month": "2027-08",
+          "value": 1191
+        },
+        {
+          "month": "2027-09",
+          "value": 1247
+        },
+        {
+          "month": "2027-10",
+          "value": 1321
+        },
+        {
+          "month": "2027-11",
+          "value": 1396
+        },
+        {
+          "month": "2027-12",
+          "value": 1453
+        }
+      ]
+    },
+    "sample-b2": {
+      "measure_type": "retail",
+      "points": [
+        {
+          "month": "2027-01",
+          "value": 1477
+        },
+        {
+          "month": "2027-02",
+          "value": 1436
+        },
+        {
+          "month": "2027-03",
+          "value": 1377
+        },
+        {
+          "month": "2027-04",
+          "value": 1317
+        },
+        {
+          "month": "2027-05",
+          "value": 1275
+        },
+        {
+          "month": "2027-06",
+          "value": 1264
+        },
+        {
+          "month": "2027-07",
+          "value": 1291
+        },
+        {
+          "month": "2027-08",
+          "value": 1352
+        },
+        {
+          "month": "2027-09",
+          "value": 1432
+        },
+        {
+          "month": "2027-10",
+          "value": 1513
+        },
+        {
+          "month": "2027-11",
+          "value": 1576
+        },
+        {
+          "month": "2027-12",
+          "value": 1605
+        }
+      ]
+    },
+    "sample-c1": {
+      "measure_type": "retail",
+      "points": [
+        {
+          "month": "2027-01",
+          "value": 1585
+        },
+        {
+          "month": "2027-02",
+          "value": 1676
+        },
+        {
+          "month": "2027-03",
+          "value": 1746
+        },
+        {
+          "month": "2027-04",
+          "value": 1779
+        },
+        {
+          "month": "2027-05",
+          "value": 1769
+        },
+        {
+          "month": "2027-06",
+          "value": 1720
+        },
+        {
+          "month": "2027-07",
+          "value": 1649
+        },
+        {
+          "month": "2027-08",
+          "value": 1577
+        },
+        {
+          "month": "2027-09",
+          "value": 1526
+        },
+        {
+          "month": "2027-10",
+          "value": 1513
+        },
+        {
+          "month": "2027-11",
+          "value": 1545
+        },
+        {
+          "month": "2027-12",
+          "value": 1617
+        }
+      ]
+    },
+    "sample-c2": {
+      "measure_type": "retail",
+      "points": [
+        {
+          "month": "2027-01",
+          "value": 1784
+        },
+        {
+          "month": "2027-02",
+          "value": 1858
+        },
+        {
+          "month": "2027-03",
+          "value": 1894
+        },
+        {
+          "month": "2027-04",
+          "value": 1883
+        },
+        {
+          "month": "2027-05",
+          "value": 1831
+        },
+        {
+          "month": "2027-06",
+          "value": 1756
+        },
+        {
+          "month": "2027-07",
+          "value": 1679
+        },
+        {
+          "month": "2027-08",
+          "value": 1624
+        },
+        {
+          "month": "2027-09",
+          "value": 1611
+        },
+        {
+          "month": "2027-10",
+          "value": 1645
+        },
+        {
+          "month": "2027-11",
+          "value": 1722
+        },
+        {
+          "month": "2027-12",
+          "value": 1824
+        }
+      ]
+    },
+    "sample-c3": {
+      "measure_type": "retail",
+      "points": [
+        {
+          "month": "2027-01",
+          "value": 1969
+        },
+        {
+          "month": "2027-02",
+          "value": 2006
+        },
+        {
+          "month": "2027-03",
+          "value": 1995
+        },
+        {
+          "month": "2027-04",
+          "value": 1941
+        },
+        {
+          "month": "2027-05",
+          "value": 1860
+        },
+        {
+          "month": "2027-06",
+          "value": 1779
+        },
+        {
+          "month": "2027-07",
+          "value": 1722
+        },
+        {
+          "month": "2027-08",
+          "value": 1707
+        },
+        {
+          "month": "2027-09",
+          "value": 1744
+        },
+        {
+          "month": "2027-10",
+          "value": 1825
+        },
+        {
+          "month": "2027-11",
+          "value": 1933
+        },
+        {
+          "month": "2027-12",
+          "value": 2043
+        }
+      ]
+    },
+    "sample-d1": {
+      "measure_type": "retail",
+      "points": [
+        {
+          "month": "2027-01",
+          "value": 2118
+        },
+        {
+          "month": "2027-02",
+          "value": 2106
+        },
+        {
+          "month": "2027-03",
+          "value": 2048
+        },
+        {
+          "month": "2027-04",
+          "value": 1964
+        },
+        {
+          "month": "2027-05",
+          "value": 1878
+        },
+        {
+          "month": "2027-06",
+          "value": 1817
+        },
+        {
+          "month": "2027-07",
+          "value": 1802
+        },
+        {
+          "month": "2027-08",
+          "value": 1841
+        },
+        {
+          "month": "2027-09",
+          "value": 1927
+        },
+        {
+          "month": "2027-10",
+          "value": 2041
+        },
+        {
+          "month": "2027-11",
+          "value": 2157
+        },
+        {
+          "month": "2027-12",
+          "value": 2246
+        }
+      ]
+    },
+    "sample-d2": {
+      "measure_type": "retail",
+      "points": [
+        {
+          "month": "2027-01",
+          "value": 2215
+        },
+        {
+          "month": "2027-02",
+          "value": 2155
+        },
+        {
+          "month": "2027-03",
+          "value": 2066
+        },
+        {
+          "month": "2027-04",
+          "value": 1975
+        },
+        {
+          "month": "2027-05",
+          "value": 1912
+        },
+        {
+          "month": "2027-06",
+          "value": 1896
+        },
+        {
+          "month": "2027-07",
+          "value": 1937
+        },
+        {
+          "month": "2027-08",
+          "value": 2027
+        },
+        {
+          "month": "2027-09",
+          "value": 2148
+        },
+        {
+          "month": "2027-10",
+          "value": 2270
+        },
+        {
+          "month": "2027-11",
+          "value": 2363
+        },
+        {
+          "month": "2027-12",
+          "value": 2408
+        }
+      ]
+    }
+  },
+  "trace": {
+    "data_version": "sample-2026-12-30",
+    "method_version": "sample-static-read-v1",
+    "parameters_snapshot": "预测点随样例数据预置，前端只读取、不做运行时求解；预测方法、参数与精度阈值待 Q5/Q8/Q10 确认",
+    "measure_type": "retail",
+    "generated_at": "2026-12-30"
+  }
+}
